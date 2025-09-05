@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Teacher's Day</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 20px;
+      color: #d35400;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6f61; }
+      to { text-shadow: 0 0 20px #ff1493; }
+    }
+
+    .message {
+      font-size: 1.5rem;
+      margin-top: 15px;
+      color: #2c3e50;
+    }
+
+    img {
+      width: 250px;
+      margin-top: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: -10px;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Teacher's Day 🎉</h1>
+  <div class="message">Dear Aditya Sharma Sir, You are an inspiration! 🌟</div>
+  
+  <!-- Teacher Image -->
+  <img src="https://cdn-icons-png.flaticon.com/512/2784/2784461.png" alt="Teacher's Day">
+
+  <script>
+    // Function to create confetti
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      document.body.appendChild(confetti);
+
+      // random position and color
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor = 
+        `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+      // remove confetti after falling
+      setTimeout(() => {
+        confetti.remove();
+      }, 4000);
+    }
+
+    // generate confetti every 200ms
+    setInterval(createConfetti, 200);
+  </script>
+</body>
+</html>
